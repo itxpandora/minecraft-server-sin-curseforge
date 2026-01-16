@@ -1,0 +1,14 @@
+Paso 1
+configurar docker compose con la version de minecraft, java y forge
+
+Paso 2
+en la carpeta '.data' copiar carpetas 'mods', 'config', 'defaultconfigs', 'kubejs', 'scripts' y 'patchouli_books'
+
+Paso 3
+borrar mods de cliente en la carpeta del servidor
+
+Paso 4
+rezar que ande
+
+Paso 67
+pedirle a chatgpt que te lo arregle, saludos

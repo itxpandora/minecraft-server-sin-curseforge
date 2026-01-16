@@ -28,3 +28,13 @@ data/user_jvm_args.txt
 data/usercache.json
 data/usernamecache.json
 data/whitelist.json
+data/scripts
+data/.forge-manifest.json
+data/.run-forge.env
+data/crash-reports
+data/fancymenu_data
+data/modernfix
+data/localconfigs
+data/enigmatic_persistence.dat
+data/rhino.local.properties
+server

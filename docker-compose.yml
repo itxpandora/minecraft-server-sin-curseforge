@@ -1,23 +1,20 @@
 services:
   mc:
-    image: itzg/minecraft-server:latest
-    container_name: mc-curseforge
+    image: itzg/minecraft-server:java17 # :java8 - java17 (version de java)
+    container_name: mc-local
     ports:
       - "25565:25565"
     environment:
-      EULA: "TRUE"
-      MEMORY: "6G"                # 4G mínimo recomendado para modpacks
-      TYPE: "AUTO_CURSEFORGE"     # motor de auto-gestión de modpacks
-      CF_API_KEY: ${CF_API_KEY}
-      # Elige UNA de estas dos:
-      CF_SLUG: "all-the-mods-10"   # el "slug" del pack (parte de la URL)
-      # CF_PAGE_URL: "https://www.curseforge.com/minecraft/modpacks/all-the-mods-8"
-      # (Opcional) Fijar una versión concreta del pack:
-      # CF_FILE_ID: "4248390"
-      # (Opcional) excluir mods solo-cliente problemáticos:
-      # CF_EXCLUDE_MODS: "xaeros-minimap,journeymap"
+      EULA: "TRUE" # obligatorio
+      MEMORY: "6G" # memoria asignada al servidor
+      TYPE: "FORGE"   # o FABRIC / NEOFORGE según tu pack
+      VERSION: "1.19.2"  # version de mc
+      FORGE_VERSION: "43.5.1" # version de forge
     volumes:
-      - ./data:/data               # mundo y configs persistentes
-      # (Opcional) carpeta para descargas manuales si algún mod lo requiere:
-      # - ./downloads:/downloads
+      - ./data:/data
+      - ./server/mods:/.data/mods
+      - ./server/config:/data/config
+      - ./server/defaultconfigs:/data/defaultconfigs
+      # agrega los que uses:
+      # - ./server/kubejs:/data/kubejs
     restart: unless-stopped
