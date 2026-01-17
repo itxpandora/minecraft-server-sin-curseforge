@@ -12,3 +12,20 @@ rezar que ande
 
 Paso 67
 pedirle a chatgpt que te lo arregle, saludos
+
+----------------------------------------------------------------
+
+- Levantar servidor
+
+entrar a al servidor por ssh
+
+ssh pandora@192.168.1.4
+docker compose up --build (Primera vez)
+docker compose up -d (Veces siguientes)
+
+- Consola del servidor
+conseguir el id del contenedor
+
+sudo docker ps
+
+sudo docker attach NOMBRE_O_ID_CONTENEDOR
